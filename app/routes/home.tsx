@@ -4,8 +4,8 @@ import { ArrowRight, ArrowUpRight, Clock, Layers } from 'lucide-react';
 import { Navigate, useNavigate } from 'react-router';
 import Button from 'components/ui/Button';
 import Upload from 'components/Upload';
-import { createProject } from 'lib/puter.action';
-import { useState, useRef } from 'react';
+import { createProject, getProjects } from 'lib/puter.action';
+import { useState, useRef, useEffect } from 'react';
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -59,6 +59,16 @@ export default function Home() {
       isCreatingProjectRef.current = false;
     }
   };
+
+  useEffect(() => {
+    const fetchProjects = async () => {
+      const items = await getProjects();
+
+      setProjects(items);
+    };
+
+    fetchProjects();
+  }, []);
 
   return (
     <div className='home'>
