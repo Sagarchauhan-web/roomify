@@ -72,6 +72,7 @@ const Upload = ({ onComplete }: UploadProps) => {
   );
 
   const handleDragOver = (e: React.DragEvent) => {
+    console.log('over');
     e.preventDefault();
     if (!isSignedIn) return;
     setIsDragging(true);
@@ -82,13 +83,14 @@ const Upload = ({ onComplete }: UploadProps) => {
   };
 
   const handleDrop = (e: React.DragEvent) => {
+    console.log('drop');
     e.preventDefault();
     setIsDragging(false);
 
     if (!isSignedIn) return;
 
     const droppedFile = e.dataTransfer.files[0];
-    const allowedTypes = ['image/jpeg', 'image/png'];
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
     if (droppedFile && allowedTypes.includes(droppedFile.type)) {
       processFile(droppedFile);
     }
